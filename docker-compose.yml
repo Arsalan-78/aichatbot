@@ -1,0 +1,12 @@
+# Local smoke test: docker compose up --build
+# Create .env in project root with at least GROQ_API_KEY=...
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      PORT: "8000"
+      CORS_ORIGINS: "*"

@@ -1,0 +1,30 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.pytest_cache/
+.mypy_cache/
+
+# IDE / OS
+.idea/
+.vscode/
+.cursor/
+.DS_Store
+Thumbs.db
+
+# Uploads / local PDFs (optional: remove next line if you want demo PDFs in repo)
+*.pdf
+
+# Logs
+*.log
+
+# Local DB / runtime memory (do not commit)
+*.db
+old_cli_chatbot/memory.json

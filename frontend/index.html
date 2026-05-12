@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Chatbot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">📄</div>
+        <div>
+          <h2>PDF Chat</h2>
+          <p>Ask your document.</p>
+        </div>
+      </div>
+
+      <button class="new-chat">+ New chat</button>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active">Chat</button>
+        <button class="nav-item">Search chats</button>
+        <button class="nav-item">Projects</button>
+        <button class="nav-item">Codex</button>
+      </nav>
+    </aside>
+
+    <main class="main-view">
+      <section class="hero-panel">
+        <div>
+          <h1>Ready when you are.</h1>
+          <p>Upload a PDF and ask questions from your document in a modern chat interface.</p>
+        </div>
+      </section>
+
+      <section class="upload-card">
+        <div class="upload-head">
+          <div>
+            <h3>Upload document</h3>
+            <p>Choose a PDF to enable smart answers.</p>
+          </div>
+          <button id="clearBtn" class="ghost-btn">Clear chat</button>
+        </div>
+
+        <div class="upload-row">
+          <input type="file" id="pdfFile" accept="application/pdf" multiple />
+          <button id="uploadBtn">Upload PDFs</button>
+        </div>
+        <p id="uploadStatus" class="status">No PDF uploaded yet.</p>
+        <div id="uploadedFiles" class="uploaded-files"></div>
+      </section>
+
+      <section class="upload-card automation-card">
+        <div class="upload-head">
+          <div>
+            <h3>Automation (Day 18)</h3>
+            <p>Summary → webhook / Slack / email / Sheet hook. URLs optional if set in server .env.</p>
+          </div>
+        </div>
+        <div class="workflow-row">
+          <input type="text" id="workflowFocus" placeholder="Optional focus (topic)" disabled autocomplete="off" />
+        </div>
+        <div class="workflow-row workflow-notify-grid">
+          <label class="workflow-inline-label"><input type="checkbox" id="workflowNotify" disabled /> Webhook</label>
+          <label class="workflow-inline-label"><input type="checkbox" id="workflowNotifySlack" disabled /> Slack</label>
+          <label class="workflow-inline-label"><input type="checkbox" id="workflowNotifyEmail" disabled /> Email</label>
+          <label class="workflow-inline-label"><input type="checkbox" id="workflowNotifySheet" disabled /> Sheet</label>
+        </div>
+        <div class="workflow-row">
+          <input type="url" id="webhookUrl" placeholder="Generic webhook URL (Zapier / n8n / webhook.site)" disabled autocomplete="off" />
+        </div>
+        <div class="workflow-row">
+          <input type="url" id="slackWebhookUrl" placeholder="Slack Incoming Webhook URL (optional)" disabled autocomplete="off" />
+        </div>
+        <div class="workflow-row">
+          <input type="url" id="sheetWebhookUrl" placeholder="Google Apps Script Web App URL (optional)" disabled autocomplete="off" />
+        </div>
+        <div class="workflow-actions">
+          <button type="button" id="workflowBtn" disabled>Run summary workflow</button>
+        </div>
+        <p id="workflowStatus" class="status workflow-status"></p>
+      </section>
+
+      <section class="chat-card">
+        <div id="chatArea" class="chat-area">
+          <div class="welcome-message">
+            <p>Upload a PDF to start chatting!</p>
+          </div>
+        </div>
+
+        <div class="agent-toggle-row">
+          <label class="agent-toggle-label">
+            <input type="checkbox" id="agentToggle" /> Use Agent Mode
+          </label>
+        </div>
+
+        <div class="chat-input-row">
+          <input type="text" id="questionInput" placeholder="Ask anything..." disabled autocomplete="off" />
+          <button id="sendBtn" disabled>Send</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
